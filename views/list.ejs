@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- [추가] 글목록 화면 (13강 '글 목록 페이지' 화면 기준) -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+    <link rel="stylesheet" href="/css/style.css"> <!-- [CSS] -->
+</head>
+<body>
+    <!-- [추가기능] 로그인 사용자 표시 + 로그아웃 -->
+    <p class="userbar"><%= name %>님 반갑습니다. <a href="/users/logout">[로그아웃]</a></p>
+
+    <h1>게시판</h1>
+
+    <!-- [추가기능] 제목 검색 -->
+    <form class="search" action="/board/list" method="get">
+        <input type="text" name="q" value="<%= q %>" placeholder="제목 검색">
+        <input type="submit" value="검색">
+        <% if (q) { %><a href="/board/list">[전체보기]</a><% } %>
+    </form>
+
+    <table class="list">
+        <tr>
+            <td>번호</td>
+            <td>작성자</td>
+            <td>제목</td>
+            <td>작성일</td>
+            <td>조회</td>
+        </tr>
+        <% if (rows.length === 0) { %>
+        <tr><td colspan="5">글이 없습니다.</td></tr>
+        <% } %>
+        <% rows.forEach( row => { %>
+        <tr>
+            <td><%= row.idx %></td>
+            <td><%= row.userid %></td>
+            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>&q=<%= encodeURIComponent(q) %>"><%= row.title %></a></td>
+            <td><%= row.reg_date %></td>
+            <td><%= row.hit %></td>
+        </tr>
+        <% }); %>
+        <tr class="nav">
+            <td colspan="2">
+                <% if (page > 0) { %><a href="/board/list/<%= page - 1 %>?q=<%= encodeURIComponent(q) %>">[이전]</a><% } %>
+            </td>
+            <td><a href="/board/write">[글쓰기]</a> <span>(<%= page + 1 %> / <%= totalPage %>)</span></td>
+            <td colspan="2">
+                <% if (page < totalPage - 1) { %><a href="/board/list/<%= page + 1 %>?q=<%= encodeURIComponent(q) %>">[다음]</a><% } %>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

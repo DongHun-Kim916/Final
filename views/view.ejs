@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- [추가] 글보기 화면 (13강 '글 보기 페이지' 화면 기준) -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글보기</title>
+    <link rel="stylesheet" href="/css/style.css"> <!-- [CSS] -->
+</head>
+<body>
+    <h1>글보기</h1>
+    <table>
+        <tr>
+            <td>작성자:</td>
+            <td><%= row.userid %></td>
+        </tr>
+        <tr>
+            <td>제목:</td>
+            <td><%= row.title %></td>
+        </tr>
+        <tr>
+            <td>내용:</td>
+            <td class="content"><%= row.content %></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <% if (userid === row.userid) { %>
+                <button onclick="location.href='/board/edit/<%= row.idx %>'">수정</button>
+                <button onclick="location.href='/board/del/<%= row.idx %>'">삭제</button>
+                <% } %>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button onclick="location.href='/board/list/<%= page %>?q=<%= encodeURIComponent(q) %>'">목록</button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

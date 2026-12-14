@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- [추가] 글수정 결과 화면 (수업 코드 write_res.ejs 형식) -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글수정</title>
+    <link rel="stylesheet" href="/css/style.css"> <!-- [CSS] -->
+</head>
+<body>
+    <h1>글수정</h1>
+    <% if(error) { %>
+    <p> 글수정 오류입니다.</p>
+    <button onclick="history.go(-1);">이전으로</button>
+    <% } else { %>
+    <p> 글이 정상적으로 수정되었습니다.</p>
+    <button onclick="location.href='/board/list'">목록</button>
+    <% } %>
+</body>
+</html>

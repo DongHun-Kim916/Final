@@ -1,0 +1,99 @@
+/* [CSS] 모든 화면 공통 디자인 (2번 과제) */
+
+/* 전체 배경과 글꼴 */
+body {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 28px 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: #222;
+    line-height: 1.6;
+}
+html { background: #eef1f6; }
+
+/* 제목 */
+h1 {
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #3b5bdb;
+    color: #3b5bdb;
+    font-size: 26px;
+}
+
+/* 표 */
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8px 6px; vertical-align: top; }
+
+/* 글목록 표 */
+table.list tr:first-child td {
+    background: #3b5bdb;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+}
+table.list td { border-bottom: 1px solid #e3e6ee; text-align: center; }
+table.list td:nth-child(3) { text-align: left; }
+table.list tr:hover td { background: #f3f6ff; }
+table.list tr:first-child:hover td { background: #3b5bdb; }
+table.list tr.nav td { border-bottom: none; padding-top: 16px; }
+table.list tr.nav:hover td { background: none; }
+table.list tr.nav span { color: #888; font-size: 13px; }
+
+/* 링크 */
+a { color: #3b5bdb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 입력칸 */
+input[type="text"], input[type="password"], textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #c9cfdb;
+    border-radius: 6px;
+    font: inherit;
+}
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
+    outline: none;
+    border-color: #3b5bdb;
+    box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.15);
+}
+input[readonly] { background: #f1f3f5; color: #666; }
+
+/* 버튼 */
+button, input[type="submit"], input[type="reset"], input[type="button"] {
+    padding: 7px 16px;
+    margin: 2px;
+    border: 1px solid #3b5bdb;
+    border-radius: 6px;
+    background: #fff;
+    color: #3b5bdb;
+    font: inherit;
+    cursor: pointer;
+}
+button:hover, input[type="button"]:hover, input[type="reset"]:hover { background: #eef2ff; }
+input[type="submit"] { background: #3b5bdb; color: #fff; }
+input[type="submit"]:hover { background: #2f4ac0; }
+
+/* 로그인 사용자 표시줄 */
+.userbar { text-align: right; font-size: 14px; color: #555; margin: 0 0 8px; }
+
+/* 검색창 */
+.search { display: flex; gap: 6px; align-items: center; margin-bottom: 14px; }
+.search input[type="text"] { flex: 1; }
+.search a { white-space: nowrap; }
+
+/* 휴대폰 화면 */
+@media (max-width: 600px) {
+    body { margin: 0; border-radius: 0; padding: 18px; }
+    table.list td:nth-child(4) { display: none; }
+}
+
+/* 글보기·글쓰기·로그인 등 입력 표: 왼쪽 항목 이름 칸 */
+table:not(.list) td:first-child { width: 80px; white-space: nowrap; color: #555; font-weight: bold; }
+table:not(.list) td[colspan] { width: auto; font-weight: normal; }
+
+/* 글 내용 줄바꿈 그대로 표시 */
+td.content { white-space: pre-wrap; word-break: break-all; }
